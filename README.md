@@ -80,3 +80,10 @@ e resultados.
 Tecnologias previstas: Python e Google Colab no início; API de LLM, CrewAI,
 LangGraph, SQLite, MCP, A2A, Streamlit e GitHub nas etapas posteriores,
 conforme a necessidade.
+
+## Aplicação web
+
+`app.py` é a interface Streamlit do Laboratório 01: qualquer pessoa ajusta a
+temperatura, executa o ciclo do agente e vê a decisão e o histórico, sem
+precisar de código. Publicada no Streamlit Community Cloud a partir deste
+repositório.
