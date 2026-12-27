@@ -63,7 +63,7 @@ planejamento, linguagem natural ou comunicação com outros agentes.
 |---|---|
 | 1.0 | Agente reativo simples |
 | 2.0 | Memória e histórico | ✅ Laboratório 02 |
-| 3.0 | Agente orientado a objetivos |
+| 3.0 | Agente orientado a objetivos | ✅ Laboratório 03 |
 | 4.0 | Aprendizagem |
 | 5.0 | Comunicação |
 | 6.0 | Agente com LLM |
@@ -115,3 +115,24 @@ ligou 2 vezes, desligou 1.
 Limitação: o agente lembra, mas ainda não usa a memória para decidir
 diferente — a decisão continua só pela temperatura atual. É o passo da
 versão 3.0: agente orientado a objetivos.
+
+
+## Laboratório 03 — Agente orientado a objetivos
+
+O agente agora tem um objetivo explícito: manter a temperatura entre 23 e
+25 °C gastando o mínimo de energia. Ele usa a memória para prever o
+próximo ciclo e só liga o ar quando o objetivo está ameaçado. Se a
+temperatura está fora da faixa, mas descendo e com previsão de voltar
+sozinha, ele **aguarda** em vez de ligar.
+
+- `laboratorio_03_agente_objetivos.py` — código Python puro, sem bibliotecas
+- `laboratorio_03_agente_objetivos.ipynb` — notebook para o Google Colab
+- `app_agente3.py` — aplicação web Streamlit do Agente 3
+
+Dia simulado [23, 24, 26, 28, 30, 29, 27, 26, 25, 24, 22, 21]:
+ar ligado em 4 de 12 ciclos. No mesmo dia, o Agente 1 (reativo) mantém o
+ar ligado em 8 de 12 — o Agente 3 gasta metade, porque esperar também é
+uma decisão.
+
+Limitação: a previsão repete a última variação e o agente não aprende com
+os próprios erros. É o passo da versão 4.0: agente com aprendizagem.
