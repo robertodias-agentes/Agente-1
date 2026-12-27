@@ -62,7 +62,7 @@ planejamento, linguagem natural ou comunicação com outros agentes.
 | Versão | Evolução proposta |
 |---|---|
 | 1.0 | Agente reativo simples |
-| 2.0 | Memória e histórico |
+| 2.0 | Memória e histórico | ✅ Laboratório 02 |
 | 3.0 | Agente orientado a objetivos |
 | 4.0 | Aprendizagem |
 | 5.0 | Comunicação |
@@ -87,3 +87,31 @@ conforme a necessidade.
 temperatura, executa o ciclo do agente e vê a decisão e o histórico, sem
 precisar de código. Publicada no Streamlit Community Cloud a partir deste
 repositório.
+
+
+## Laboratório 02 — Agente com memória e histórico
+
+Evolução do Laboratório 01: o agente continua reativo, mas agora lembra.
+Registra cada ciclo, sabe a temperatura anterior, detecta a tendência
+(subindo, descendo, estável) e conta quantas vezes ligou e desligou o ar.
+
+- `laboratorio_02_agente_memoria.py` — código Python puro, sem bibliotecas
+- `laboratorio_02_agente_memoria.ipynb` — notebook para o Google Colab
+- `app_agente2.py` — aplicação web Streamlit do Agente 2
+
+Resultado com a mesma sequência do Laboratório 01, [32, 28, 24, 22, 26]:
+
+| Temperatura | Tendência | Decisão | Ar ligado? |
+|---|---|---|---|
+| 32 °C | sem histórico | LIGAR | Sim |
+| 28 °C | descendo | LIGAR | Sim |
+| 24 °C | descendo | MANTER | Sim |
+| 22 °C | descendo | DESLIGAR | Não |
+| 26 °C | subindo | LIGAR | Sim |
+
+Resumo da memória: 5 ciclos, mínima 22, máxima 32, média 26,4,
+ligou 2 vezes, desligou 1.
+
+Limitação: o agente lembra, mas ainda não usa a memória para decidir
+diferente — a decisão continua só pela temperatura atual. É o passo da
+versão 3.0: agente orientado a objetivos.
