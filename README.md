@@ -136,3 +136,37 @@ uma decisão.
 
 Limitação: a previsão repete a última variação e o agente não aprende com
 os próprios erros. É o passo da versão 4.0: agente com aprendizagem.
+
+
+## Laboratório 04 — Agente com aprendizagem
+
+O agente orientado a objetivos agora aprende com a experiência: mantém uma
+tabela com a variação típica da temperatura em cada horário do dia e
+corrige cada estimativa pelo erro de previsão
+(`estimativa_nova = estimativa + taxa × erro`).
+
+- `laboratorio_04_agente_aprendizagem.py` — código Python puro, sem bibliotecas
+- `laboratorio_04_agente_aprendizagem.ipynb` — notebook para o Google Colab
+- `app_agente4.py` — aplicação web Streamlit do Agente 4
+
+O mesmo dia simulado, rodado 5 vezes:
+
+| Rodada | Erro médio de previsão | Ciclos com ar ligado |
+|---|---|---|
+| 1 | 1,45 °C | 8 de 12 |
+| 2 | 0,73 °C | 5 de 12 |
+| 3 | 0,34 °C | 6 de 12 |
+| 4 | 0,15 °C | 6 de 12 |
+| 5 | 0,10 °C | 6 de 12 |
+
+Três lições, descobertas executando o laboratório:
+
+1. **Representação importa.** Aprender uma variação média única apaga o
+   padrão (sobe de manhã, desce à tarde). Aprender por horário funciona.
+2. **Previsão precisa não é decisão boa.** A 27 °C, a previsão precisa do
+   próximo ciclo é 26 °C, ainda fora da faixa; em dois ciclos chega a
+   25 °C sozinha. A decisão AGUARDAR olha um horizonte de 2 ciclos.
+3. **Objetivos competem.** Aprendendo, o agente antecipa e liga o ar ainda
+   dentro da faixa. Protege o conforto, custa energia: 6 ciclos de gasto,
+   contra 4 do Agente 3. Conforto ou economia é uma escolha de valor, não
+   um cálculo.
