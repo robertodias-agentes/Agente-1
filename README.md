@@ -170,3 +170,32 @@ Três lições, descobertas executando o laboratório:
    dentro da faixa. Protege o conforto, custa energia: 6 ciclos de gasto,
    contra 4 do Agente 3. Conforto ou economia é uma escolha de valor, não
    um cálculo.
+
+
+## Laboratório 05 — Agente com capacidade de comunicação
+
+O agente deixa de estar sozinho. Três agentes trocam mensagens
+estruturadas, no espírito das linguagens de comunicação de agentes dos
+anos 1990 (KQML e FIPA-ACL, tema da dissertação de mestrado do autor,
+PUC-Campinas, 1998): toda mensagem tem remetente, destinatário, ato
+comunicativo (performatica), conteúdo e identificador da conversa.
+
+- **Sensor** percebe e informa: `INFORM(temperatura)`
+- **Controlador** decide (objetivo + aprendizagem dos Laboratórios 03 e
+  04) e requisita: `REQUEST(acao)`
+- **Atuador** executa e confirma: `CONFIRM(estado)`
+
+- `laboratorio_05_agente_comunicacao.py` — código Python puro, sem bibliotecas
+- `laboratorio_05_agente_comunicacao.ipynb` — notebook para o Google Colab
+- `app_agente5.py` — aplicação web Streamlit do Agente 5
+
+Cada ciclo é uma conversa de três mensagens com o mesmo identificador.
+O comportamento é o mesmo do Laboratório 04 (gasto 8, depois 5, depois
+6; erro de previsão caindo); o que muda é a arquitetura: perceber,
+decidir e agir viraram agentes separados, que só se conhecem pelas
+mensagens, e o canal guarda o registro auditável da conversa.
+
+Limitação: os três agentes rodam no mesmo processo e confiam uns nos
+outros. Não há negociação, recusa nem mentira. É o passo das versões
+7.0 e 8.0: sistema multiagente, depois integrado por MCP e A2A — os
+protocolos que, em 2025-2026, retomaram exatamente este problema.
